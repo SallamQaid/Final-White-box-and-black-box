@@ -1,0 +1,28 @@
+
+--columns --context --dataonly --html
+flawfinder --columns --html example.c > report.html
+flawfinder --columns --sarif example.c > report.sarif
+
+
+bandit
+bandit -f html -o myreport.html test.py
+bandit -r my_project/ --format html -o report.html
+bandit -r my_project/ --format json -o report.json
+bandit -r my_project/ --format csv -o report.csv
+bandit -r my_project/ --format yaml -o report.yaml
+bandit -r my_project/ --format sarif -o report.sarif
+
+
+spotbugs 
+spotbugs -html -output myapp_report.html myapp.jar
+
+
+تدعم أداة PMD عدة لغات مثل:
+Java
+JavaScript
+XML
+Python
+Apex (Salesforce)
+
+
+

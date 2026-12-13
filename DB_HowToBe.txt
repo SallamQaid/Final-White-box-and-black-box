@@ -1,0 +1,39 @@
+التصميم النهائي لقواعد البيانات
+1. Users (المستخدمون)
+(كما هو، دون تغيير)
+الأعمدة:
+user_id (Primary Key)
+username
+email
+password
+created_at
+updated_at
+
+
+2. Projects (المشاريع)
+(كما هو، دون تغيير)
+الأعمدة:
+project_id (Primary Key)
+user_id (Foreign Key)
+project_name
+uploaded_file_path (مسار الملف المرفوع، مشفر)
+language (لغة البرمجة للملف)
+status (حالة الفحص)
+created_at
+updated_at
+
+3. Reports (التقارير)
+الغرض: تخزين التقارير الناتجة عن فحص المشروع باستخدام أدوات مختلفة.
+الأعمدة:
+report_id (Primary Key): معرف التقرير.
+project_id (Foreign Key): معرف المشروع المرتبط بهذا التقرير.
+tool_name: اسم الأداة التي أنتجت التقرير (مثل pylint، Bandit، وغيرها).
+vulnerability_count: عدد الثغرات المكتشفة.
+details: تفاصيل التقرير (JSON أو نص).
+recommendations: توصيات الأداة لتحسين الأمان.
+created_at: تاريخ إنشاء التقرير.
+updated_at: تاريخ آخر تحديث للتقرير.
+العلاقة بين الجداول
+Users ↔ Projects: علاقة (واحد إلى متعدد)، حيث يمكن للمستخدم رفع عدة مشاريع.
+Projects ↔ Reports: علاقة (واحد إلى متعدد)، حيث يمكن أن يكون لكل مشروع تقارير متعددة ناتجة عن أدوات مختلفة.
+
